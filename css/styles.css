@@ -422,7 +422,7 @@ em { font-style: italic; color: var(--gold-light); }
    ================================================================ */
 .team-section { padding: 130px 0 0; background: var(--bg-secondary); }
 .team-strip {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(3, 1fr);
   height: 700px; margin-top: 64px;
 }
 .team-strip-card { position: relative; overflow: hidden; cursor: pointer; }
@@ -872,3 +872,102 @@ em { font-style: italic; color: var(--gold-light); }
   .result-photos { max-width: 100%; }
   .expert-stats { gap: 24px; }
 }
+
+
+/* ================================================================
+   SCROLLING MENU (homepage)
+   ================================================================ */
+.menu-scroller { overflow: hidden; margin-top: 10px; }
+.menu-track {
+  display: flex; gap: 28px; width: max-content;
+  animation: menuScroll 60s linear infinite;
+}
+.menu-scroller:hover .menu-track { animation-play-state: paused; }
+.menu-card { flex: 0 0 280px; display: block; }
+.menu-card-img { aspect-ratio: 3/4; overflow: hidden; position: relative; }
+.menu-card-img img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.6s ease;
+}
+.menu-card:hover .menu-card-img img { transform: scale(1.05); }
+.menu-card h3 {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 400;
+  color: var(--cream); letter-spacing: 0.03em; margin: 18px 0 8px;
+}
+.menu-card p { font-size: 12.5px; line-height: 1.7; color: var(--text-muted); white-space: normal; }
+@keyframes menuScroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 14px)); } }
+@media (prefers-reduced-motion: reduce) {
+  .menu-scroller { overflow-x: auto; }
+  .menu-track { animation: none; }
+}
+
+/* ================================================================
+   EXPLORE BY CONCERN
+   ================================================================ */
+.concern-section { padding: 130px 0; background: var(--bg-primary); }
+.concern-sub { margin-top: 18px; font-size: 14px; color: var(--text-muted); letter-spacing: 0.04em; }
+.concern-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.concern-tile {
+  display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  padding: 44px 36px; min-height: 170px;
+  border: 1px solid var(--border-gold); background: var(--bg-card);
+  transition: var(--transition);
+}
+.concern-tile:hover { border-color: var(--gold); transform: translateY(-4px); background: rgba(200,194,180,0.07); }
+.concern-name { font-family: var(--font-display); font-size: 1.6rem; color: var(--cream); letter-spacing: 0.03em; }
+.concern-treat { font-size: 9.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+@media (max-width: 900px) { .concern-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .concern-grid { grid-template-columns: 1fr; } .concern-section { padding: 90px 0; } }
+
+/* ================================================================
+   FAQ
+   ================================================================ */
+.faq-section { padding: 130px 0; background: var(--bg-primary); }
+.faq-container { max-width: 860px; }
+.faq-item { border-bottom: 1px solid var(--border-gold); }
+.faq-item:first-child { border-top: 1px solid var(--border-gold); }
+.faq-item summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: 26px 48px 26px 0;
+  font-family: var(--font-display); font-size: 1.25rem; color: var(--cream);
+  transition: color 0.3s ease;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-body); font-size: 22px; font-weight: 300; color: var(--gold);
+  transition: transform 0.3s ease;
+}
+.faq-item[open] summary::after { content: '\2212'; }
+.faq-item summary:hover { color: var(--gold-light); }
+.faq-answer { padding: 0 48px 28px 0; }
+.faq-answer p { font-size: 14px; line-height: 1.85; color: var(--text-muted); margin-bottom: 14px; }
+.faq-answer p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) { .faq-section { padding: 90px 0; } .faq-item summary { font-size: 1.1rem; } }
+
+/* ================================================================
+   TREATMENT PAGES
+   ================================================================ */
+.hero-tagline { position: relative; z-index: 1; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 1.9rem); color: var(--gold-light); max-width: 720px; margin: 0 auto 18px; line-height: 1.4; }
+.hero-cta { position: relative; z-index: 1; margin-top: 36px; }
+.tx-intro, .tx-areas, .care-section { padding: 120px 0; background: var(--bg-primary); }
+.tx-steps, .tx-therapeutic { padding: 120px 0; background: var(--bg-secondary); }
+.tx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.tx-img { aspect-ratio: 4/5; overflow: hidden; outline: 1px solid rgba(200,194,180,0.25); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+.tx-img img { width: 100%; height: 100%; object-fit: cover; }
+.tx-text p { font-size: 14px; line-height: 1.9; color: var(--text-muted); margin-bottom: 20px; }
+.tx-text .tx-lead { font-family: var(--font-display); font-size: 1.4rem; color: var(--cream); line-height: 1.5; }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.step-card { padding: 44px 36px; border: 1px solid var(--border-gold); background: var(--bg-card); }
+.step-num { display: block; font-family: var(--font-display); font-size: 2.4rem; color: var(--gold); opacity: 0.7; margin-bottom: 18px; }
+.step-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; color: var(--cream); margin-bottom: 14px; }
+.step-card p { font-size: 13.5px; line-height: 1.85; color: var(--text-muted); }
+.areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; }
+.areas-grid li { padding: 30px 24px; text-align: center; border: 1px solid var(--border-gold); font-family: var(--font-display); font-size: 1.3rem; color: var(--cream); transition: var(--transition); }
+.areas-grid li:hover { border-color: var(--gold); background: rgba(200,194,180,0.07); }
+.care-container { max-width: 860px; }
+.cta-band { padding: 110px 0; background: var(--bg-secondary); text-align: center; }
+.cta-band .section-title { margin-bottom: 32px; }
+@media (max-width: 900px) { .tx-grid { grid-template-columns: 1fr; gap: 48px; } .steps-grid { grid-template-columns: 1fr; } .areas-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .areas-grid { grid-template-columns: 1fr; } .tx-intro, .tx-areas, .care-section, .tx-steps, .tx-therapeutic { padding: 80px 0; } }
+.tx-note { font-size: 14px; line-height: 1.9; color: var(--text-muted); max-width: 640px; margin: 0 auto; }
