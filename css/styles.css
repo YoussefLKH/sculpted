@@ -225,7 +225,7 @@ em { font-style: italic; color: var(--gold-light); }
 }
 .hero-bg {
   position: absolute; inset: 0; z-index: 0;
-  background-image: url('../assets/images/Front_Background.png');
+  background-image: url('../assets/images/Front_Background.jpg');
   background-size: cover;
   background-position: center;
 }
