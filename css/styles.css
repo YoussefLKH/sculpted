@@ -971,3 +971,16 @@ em { font-style: italic; color: var(--gold-light); }
 @media (max-width: 900px) { .tx-grid { grid-template-columns: 1fr; gap: 48px; } .steps-grid { grid-template-columns: 1fr; } .areas-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .areas-grid { grid-template-columns: 1fr; } .tx-intro, .tx-areas, .care-section, .tx-steps, .tx-therapeutic { padding: 80px 0; } }
 .tx-note { font-size: 14px; line-height: 1.9; color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+
+/* Long page titles (BIOSTIMULATORS, CONSULTATIONS) must fit small phones */
+@media (max-width: 600px) {
+  .page-hero h1 { font-size: clamp(1.6rem, 7.2vw, 3rem); letter-spacing: 0.04em; }
+}
+
+/* Concern tiles: compact single column on phones */
+@media (max-width: 600px) {
+  .concern-grid { grid-template-columns: 1fr; gap: 12px; }
+  .concern-tile { padding: 22px 24px; min-height: 0; gap: 8px; }
+  .concern-name { font-size: 1.35rem; }
+  .menu-card { flex-basis: 220px; }
+}
