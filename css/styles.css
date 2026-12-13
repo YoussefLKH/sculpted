@@ -425,7 +425,7 @@ em { font-style: italic; color: var(--gold-light); }
   display: grid; grid-template-columns: repeat(3, 1fr);
   height: 700px; margin-top: 64px;
 }
-.team-strip-card { position: relative; overflow: hidden; cursor: pointer; }
+.team-strip-card { position: relative; overflow: hidden; cursor: pointer; container-type: inline-size; }
 .team-strip-photo { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
 .team-strip-card:hover .team-strip-photo { transform: scale(1.06); }
 .team-strip-overlay {
@@ -435,7 +435,7 @@ em { font-style: italic; color: var(--gold-light); }
   transition: padding 0.4s ease;
 }
 .team-strip-card:hover .team-strip-overlay { padding-bottom: 44px; }
-.team-strip-name { font-family: var(--font-display); font-size: 2rem; color: var(--cream); font-weight: 400; margin-bottom: 8px; letter-spacing: 0.04em; }
+.team-strip-name { font-family: var(--font-display); font-size: clamp(0.75rem, 4.7cqw, 2rem); white-space: nowrap; color: var(--cream); font-weight: 400; margin-bottom: 8px; letter-spacing: 0.02em; }
 .team-strip-role { font-size: 9px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
 .team-strip-divider {
   width: 0; height: 1px; background: var(--gold); opacity: 0.6;
@@ -443,14 +443,16 @@ em { font-style: italic; color: var(--gold-light); }
   transition: width 0.45s ease 0.05s, opacity 0.45s ease 0.05s;
 }
 .team-strip-bio {
+  display: grid; grid-template-rows: 0fr;
   font-size: 12.5px; line-height: 1.75; color: rgba(245,240,230,0.82);
   font-family: var(--font-body); letter-spacing: 0.02em;
-  opacity: 0; transform: translateY(10px);
-  transition: opacity 0.4s ease 0.18s, transform 0.4s ease 0.18s;
+  opacity: 0;
+  transition: grid-template-rows 0.45s ease, opacity 0.4s ease 0.12s;
   max-width: 88%;
 }
+.team-strip-bio > span { overflow: hidden; min-height: 0; }
 .team-strip-card:hover .team-strip-divider { width: 36px; opacity: 0.6; }
-.team-strip-card:hover .team-strip-bio { opacity: 1; transform: translateY(0); }
+.team-strip-card:hover .team-strip-bio { opacity: 1; grid-template-rows: 1fr; }
 
 /* ================================================================
    CLIENT RESULTS
@@ -831,7 +833,6 @@ em { font-style: italic; color: var(--gold-light); }
   .expert-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
   .team-strip { grid-template-columns: repeat(3, 1fr); height: auto; }
   .team-strip-card { height: 560px; }
-  .team-strip-name { font-size: 1.5rem; }
   .team-strip-overlay { padding-left: 18px; padding-right: 18px; }
   .team-strip-card { height: 560px; }
   .service-card { flex: 0 0 calc((100% - 24px) / 2); }
