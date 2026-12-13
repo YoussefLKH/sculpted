@@ -430,8 +430,8 @@ em { font-style: italic; color: var(--gold-light); }
 .team-strip-card:hover .team-strip-photo { transform: scale(1.06); }
 .team-strip-overlay {
   position: absolute; bottom: 0; left: 0; right: 0;
-  padding: 60px 28px 36px;
-  background: linear-gradient(to top, rgba(36,36,34,0.95) 0%, rgba(36,36,34,0.5) 55%, transparent 100%);
+  padding: 120px 28px 36px;
+  background: linear-gradient(to top, rgba(36,36,34,0.96) 0%, rgba(36,36,34,0.85) 40%, rgba(36,36,34,0.4) 72%, transparent 100%);
   transition: padding 0.4s ease;
 }
 .team-strip-card:hover .team-strip-overlay { padding-bottom: 44px; }
