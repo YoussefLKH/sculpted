@@ -829,8 +829,11 @@ em { font-style: italic; color: var(--gold-light); }
    ================================================================ */
 @media (max-width: 900px) {
   .expert-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
-  .team-strip { grid-template-columns: 1fr 1fr; height: auto; }
-  .team-strip-card { height: 480px; }
+  .team-strip { grid-template-columns: repeat(3, 1fr); height: auto; }
+  .team-strip-card { height: 560px; }
+  .team-strip-name { font-size: 1.5rem; }
+  .team-strip-overlay { padding-left: 18px; padding-right: 18px; }
+  .team-strip-card { height: 560px; }
   .service-card { flex: 0 0 calc((100% - 24px) / 2); }
   .footer-container { grid-template-columns: 1fr 1fr; gap: 40px; }
   .footer-map { grid-column: 1 / -1; min-height: 200px; }
