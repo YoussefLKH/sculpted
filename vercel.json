@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/coming-soon.html", "permanent": false },
+    { "source": "/index.html", "destination": "/coming-soon.html", "permanent": false },
+    { "source": "/pages/:path*", "destination": "/coming-soon.html", "permanent": false }
+  ]
+}

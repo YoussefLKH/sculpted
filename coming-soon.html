@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coming Soon · Sculpted Medical Aesthetics</title>
+  <meta name="description" content="Our new website is on its way. Book online or call Sculpted Medical Aesthetics in Bedford, NS." />
+  <meta name="theme-color" content="#363634" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Colours and fonts match css/styles.css */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      background: radial-gradient(ellipse at 50% 35%, #41413e 0%, #363634 45%, #2f2f2d 100%);
+      color: #F5F4F0;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+    }
+
+    /* Sculpted.png is a square with wide transparent margins; crop to the wordmark */
+    .logo {
+      width: min(520px, 82vw);
+      aspect-ratio: 782 / 193;
+      overflow: hidden;
+    }
+    .logo img {
+      display: block;
+      width: 119.95%;
+      margin: -43.73% 0 0 -9.97%;
+    }
+
+    .divider {
+      width: 56px;
+      height: 1px;
+      margin: 40px 0 32px;
+      background: #C8C2B4;
+      opacity: 0.6;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: clamp(2.4rem, 8vw, 4.2rem);
+      line-height: 1.1;
+      color: #E2DDD4;
+    }
+    p {
+      max-width: 420px;
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: #C8C2B4;
+    }
+    .book {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 16px 40px;
+      border: 1px solid rgba(200,194,180,0.55);
+      color: #F5F4F0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.35s, color 0.35s;
+    }
+    .book:hover, .book:focus-visible { background: #F5F4F0; color: #2A2920; }
+
+    footer {
+      margin-top: 56px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      line-height: 2.4;
+      color: #9A9890;
+    }
+    footer a { color: #C8C2B4; text-decoration: none; }
+    footer a:hover, footer a:focus-visible { color: #F5F4F0; text-decoration: underline; }
+    footer span { display: inline-block; margin: 0 8px; }
+
+    /* Logo rises first, as on the site's loading screen, then the rest follows */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .rise { opacity: 0; animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.8s; }
+    .d3 { animation-delay: 1.0s; }
+    .d4 { animation-delay: 1.2s; }
+    .d5 { animation-delay: 1.4s; }
+    .d6 { animation-delay: 1.6s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rise { opacity: 1; animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo rise d1">
+    <img src="assets/images/Sculpted.png" alt="Sculpted Medical Aesthetics" />
+  </div>
+  <div class="rise d2"><div class="divider"></div></div>
+  <h1 class="rise d3">Coming Soon</h1>
+  <p class="rise d4">Our new website is on its way. In the meantime, you can still book your appointment online.</p>
+  <div class="rise d5">
+    <a class="book" href="https://sculptedmedicalaesthetics.janeapp.com/" target="_blank" rel="noopener">Book Now</a>
+  </div>
+  <footer class="rise d6">
+    <span><a href="tel:9024484399">Call or text (902) 448-4399</a></span>
+    <span><a href="https://www.instagram.com/sculptedmedicalaesthetics/" target="_blank" rel="noopener">Instagram</a></span>
+    <br />
+    38 Ella Lane, Suite 202 · Bedford, NS
+  </footer>
+</body>
+</html>
