@@ -113,40 +113,6 @@
   els.forEach(el => io.observe(el));
 })();
 
-/* ===== SERVICES CAROUSEL ===== */
-(function () {
-  const track    = document.getElementById('servicesTrack');
-  const carousel = document.getElementById('servicesCarousel');
-  const prevBtn  = document.getElementById('servicePrev');
-  const nextBtn  = document.getElementById('serviceNext');
-  const dotsWrap = document.getElementById('carouselDots');
-  if (!track) return;
-
-  const cards        = track.querySelectorAll('.service-card');
-  const visibleCount = window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
-  const totalSlides  = Math.ceil(cards.length / visibleCount);
-  let current        = 0;
-
-  /* build dots */
-  for (let i = 0; i < totalSlides; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'dot' + (i === 0 ? ' active' : '');
-    dot.addEventListener('click', () => go(i));
-    dotsWrap.appendChild(dot);
-  }
-
-  function go(idx) {
-    current = Math.max(0, Math.min(idx, totalSlides - 1));
-    const pageW = carousel.offsetWidth + 24;
-    track.style.transform = `translateX(-${current * pageW}px)`;
-    dotsWrap.querySelectorAll('.dot').forEach((d, i) =>
-      d.classList.toggle('active', i === current));
-  }
-
-  prevBtn.addEventListener('click', () => go(current - 1));
-  nextBtn.addEventListener('click', () => go(current + 1));
-})();
-
 /* ===== TESTIMONIALS CAROUSEL ===== */
 (function () {
   const track   = document.getElementById('testimonialsTrack');
@@ -225,9 +191,10 @@
 /* ===== ACTIVE NAV LINK ===== */
 (function () {
   const current = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-link').forEach(link => {
-    const linkFile = (link.getAttribute('href') || '').split('/').pop();
-    if (linkFile === current) link.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const match = [...item.querySelectorAll('a')].some(a =>
+      (a.getAttribute('href') || '').split('/').pop() === current);
+    if (match) item.querySelector('.nav-link').classList.add('active');
   });
 })();
 
@@ -403,12 +370,8 @@
       if (!data.success) throw new Error(data.message || 'Submission failed');
 
       btn.textContent = 'Message Sent!';
-      btn.style.background = 'transparent';
-      btn.style.color = 'var(--gold)';
       setTimeout(() => {
         btn.textContent = originalText;
-        btn.style.background = '';
-        btn.style.color = '';
         btn.disabled = false;
         form.reset();
       }, 3500);
