@@ -2,6 +2,9 @@
    SCULPTED MEDICAL AESTHETICS — main.js
    ============================================================ */
 
+/* ===== FOOTER YEAR ===== */
+document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().getFullYear(); });
+
 /* ===== HEADER: SCROLL HIDE / SHOW ===== */
 (function () {
   const header = document.getElementById('header');
@@ -41,6 +44,9 @@
     screen.remove();
     return;
   }
+
+  // Once per visit: the check that skips it on later views is inline in index.html
+  try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
 
   // SCULPTED rises in over 0.65s, fades out at 0.9s → gone by 1.5s total
   setTimeout(() => {
@@ -202,6 +208,11 @@
 (function () {
   const form = document.getElementById('contactForm');
   if (!form) return;
+
+  /* ---- "Notify me" links arrive as contact.html?service=shop ---- */
+  if (new URLSearchParams(window.location.search).get('service') === 'shop') {
+    form.querySelector('#service').value = 'shop';
+  }
 
   /* ---- Phone auto-format: (902) 210-6502 ---- */
   const phoneInput = form.querySelector('#phone');
