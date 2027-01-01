@@ -1016,3 +1016,42 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .team-section .team-strip { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; gap: 24px; }
   .team-strip-name { font-size: 1.5rem; }
 }
+
+/* ================================================================
+   PACKAGES, CHIPS, GALLERY, POLICY PAGES
+   ================================================================ */
+.areas-grid.areas-4 { grid-template-columns: repeat(4, 1fr); }
+.areas-grid.chip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.areas-grid.chip-row li { padding: 20px 30px; font-size: 1.15rem; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gallery-grid .photo-placeholder { aspect-ratio: 4/5; min-height: 0; padding: 20px; text-align: center; }
+.brand-note { text-align: center; margin-top: 36px; }
+@media (max-width: 900px) { .areas-grid.areas-4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .areas-grid.areas-4 { grid-template-columns: 1fr 1fr; gap: 12px; } .areas-4 li { padding: 20px 10px; } .gallery-grid { grid-template-columns: 1fr; } }
+.legal h2 { font-size: 1.5rem; margin: 44px 0 14px; color: var(--text-dark); }
+.legal p, .legal li { font-size: 14.5px; line-height: 1.9; color: var(--text-grey); margin-bottom: 12px; }
+.legal ul { padding-left: 20px; list-style: disc; }
+.legal strong { color: var(--text-dark); }
+.legal a { text-decoration: underline; overflow-wrap: anywhere; }
+.footer-legal { margin-top: 6px; }
+.footer-legal a { text-decoration: underline; text-underline-offset: 3px; }
+.form-privacy { font-size: 12px; line-height: 1.7; color: var(--text-grey); margin-top: 14px; }
+.form-privacy a { text-decoration: underline; }
+
+/* ================================================================
+   MORGAN'S COMMENTS: accent colour, centred mission, area notes
+   ================================================================ */
+/* One place to change the accent: light tone for dark sections, deep tone for light ones */
+:root { --accent: #A9BFA4; --accent-deep: #5C7657; }
+.mission h1 em { color: var(--accent); }
+.values .section-title em { color: var(--accent-deep); }
+.mission { text-align: center; }
+.mission h1 { max-width: none; margin-left: auto; margin-right: auto; }
+.mission-text { grid-template-columns: 1fr; gap: 18px; max-width: 720px; margin: 0 auto; }
+
+.page-hero p.page-hero-label { font-size: 9.5px; margin-bottom: 14px; }
+
+.areas-grid li h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; color: var(--white); }
+.areas-grid li p { margin-top: 12px; font-family: var(--font-body); font-size: 12.5px; line-height: 1.75; color: var(--text-muted); }
+@media (max-width: 900px) { .areas-grid.areas-3 { grid-template-columns: 1fr; } }
+
