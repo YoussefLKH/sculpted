@@ -1042,7 +1042,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
    MORGAN'S COMMENTS: accent colour, centred mission, area notes
    ================================================================ */
 /* One place to change the accent: light tone for dark sections, deep tone for light ones */
-:root { --accent: #CDB59B; --accent-deep: #80604A; }
+:root { --accent: #CDB59B; --accent-deep: #66492F; }
 .mission h1 em { color: var(--accent); }
 .tx-therapeutic + .tx-steps { border-top: 1px solid var(--line); }
 .values .section-title em { color: var(--accent-deep); }
@@ -1055,4 +1055,33 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .areas-grid li h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; color: var(--white); }
 .areas-grid li p { margin-top: 12px; font-family: var(--font-body); font-size: 12.5px; line-height: 1.75; color: var(--text-muted); }
 @media (max-width: 900px) { .areas-grid.areas-3 { grid-template-columns: 1fr; } }
+
+/* ---- Payment estimator (financing page) ---- */
+.calc { display: grid; grid-template-columns: 1.45fr 1fr; max-width: 980px; margin: 0 auto; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.calc-form { padding: 40px; background: var(--bg-card); min-width: 0; }
+.calc-form fieldset { border: 0; padding: 0; margin: 28px 0 0; min-width: 0; }
+.calc-label { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--white); margin-bottom: 10px; }
+.calc-amount { display: flex; align-items: center; gap: 8px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-muted); }
+.calc-amount input { flex: 1; min-width: 0; padding: 14px 0; border: 0; background: transparent; color: var(--white); font-family: var(--font-body); font-size: 18px; outline: none; }
+.calc-amount:focus-within, .calc-form select:focus-visible { border-color: var(--accent); }
+.calc-hint { font-size: 11.5px; color: var(--text-muted); margin: 8px 0 24px; }
+.calc-form select { width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); color: var(--white); font-family: var(--font-body); font-size: 14px; cursor: pointer; }
+.calc-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.calc-chip { position: relative; cursor: pointer; }
+.calc-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.calc-chip span { display: flex; flex-direction: column; justify-content: center; gap: 4px; height: 100%; padding: 12px 6px; border: 1px solid var(--line); border-radius: 8px; text-align: center; font-size: 11px; color: var(--text-muted); transition: border-color 0.2s, background 0.2s; }
+.calc-chip strong { font-size: 11.5px; font-weight: 500; color: var(--white); }
+.calc-chip span:hover { border-color: var(--accent); }
+.calc-chip input:checked + span { border-color: var(--accent); background: rgba(205,181,155,0.16); }
+.calc-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.calc-result { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 32px; background: var(--bg-secondary); text-align: center; min-width: 0; }
+.calc-figure { font-family: var(--font-display); font-size: clamp(2.4rem,4.5vw,3.4rem); line-height: 1.2; color: var(--accent); margin: 8px 0 14px; }
+.calc-figure.is-message { font-size: 2.2rem; font-style: italic; }
+.calc-detail { font-size: 12.5px; line-height: 1.8; color: var(--text-muted); max-width: 300px; margin-bottom: 28px; }
+.calc-note { font-size: 12px; max-width: 760px; }
+@media (max-width: 900px) {
+  .calc { grid-template-columns: 1fr; }
+  .calc-form { padding: 28px 20px; }
+  .calc-chips { grid-template-columns: 1fr 1fr; }
+}
 

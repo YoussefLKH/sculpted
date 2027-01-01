@@ -47,6 +47,52 @@
   <a href="https://sculptedmedicalaesthetics.janeapp.com/" target="_blank" rel="noopener" class="btn btn-solid hero-cta">BOOK NOW</a>
 </section>
 
+<section class="tx-areas" id="calculator">
+  <div class="container">
+    <div class="section-header" data-animate>
+      <p class="section-label light">Payment Estimator</p>
+      <h2 class="section-title light">Estimate Your <em>Monthly Payment</em></h2>
+    </div>
+    <div class="calc" data-animate>
+      <form class="calc-form" id="calc-form" novalidate>
+        <label class="calc-label" for="calc-amount">Amount to finance</label>
+        <div class="calc-amount"><span>$</span><input id="calc-amount" type="number" inputmode="decimal" min="500" max="50000" step="any" value="2000" /></div>
+        <p class="calc-hint">Between $500 and $50,000</p>
+        <label class="calc-label" for="calc-term">Loan term</label>
+        <select id="calc-term">
+            <option value="12">12 months</option>
+            <option value="24" selected>24 months</option>
+            <option value="36">36 months</option>
+            <option value="48">48 months</option>
+            <option value="60">60 months</option>
+            <option value="72">72 months</option>
+            <option value="84">84 months</option>
+        </select>
+        <fieldset>
+          <legend class="calc-label">Your credit rating</legend>
+          <div class="calc-chips">
+            <label class="calc-chip"><input type="radio" name="calc-rate" value="7.95" /><span><strong>Very Exceptional</strong>850+</span></label>
+            <label class="calc-chip"><input type="radio" name="calc-rate" value="12.99" /><span><strong>Exceptional</strong>720&ndash;850</span></label>
+            <label class="calc-chip"><input type="radio" name="calc-rate" value="13.99" /><span><strong>Very Good</strong>700&ndash;720</span></label>
+            <label class="calc-chip"><input type="radio" name="calc-rate" value="15.99" checked /><span><strong>Good</strong>665&ndash;700</span></label>
+            <label class="calc-chip"><input type="radio" name="calc-rate" value="18.99" /><span><strong>Fair</strong>635&ndash;665</span></label>
+            <label class="calc-chip"><input type="radio" name="calc-rate" value="20.99" /><span><strong>Limited</strong>605&ndash;635</span></label>
+            <label class="calc-chip"><input type="radio" name="calc-rate" value="21.99" /><span><strong>Very Limited</strong>550&ndash;605</span></label>
+            <label class="calc-chip"><input type="radio" name="calc-rate" value="unsure" /><span><strong>Not Sure</strong>Ask us</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="calc-result" aria-live="polite">
+        <p class="calc-label">Estimated monthly payment</p>
+        <p class="calc-figure" id="calc-monthly">&mdash;</p>
+        <p class="calc-detail" id="calc-detail"></p>
+        <a href="contact.html" class="btn btn-solid">ASK US</a>
+      </div>
+    </div>
+    <p class="tx-note brand-note calc-note" data-animate>An estimate for illustration only. It uses an example interest rate for the credit range you choose and a 6% administration fee, based on Medicard&rsquo;s calculator as of December 2026. iFinance sets your final amount, term, rate, fee and payments on approval. <a href="https://ifinancecanada.com/medicard-calculator/" target="_blank" rel="noopener">See Medicard&rsquo;s official calculator</a>.</p>
+  </div>
+</section>
+
 <section class="tx-steps">
   <div class="container">
     <div class="section-header" data-animate>
@@ -131,6 +177,7 @@
 <button id="back-to-top" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 15l-6-6-6 6"/></svg>
 </button>
+<script src="../js/calculator.js"></script>
 <script src="../js/main.js"></script>
 </body>
 </html>
