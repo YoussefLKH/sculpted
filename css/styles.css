@@ -1042,8 +1042,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
    MORGAN'S COMMENTS: accent colour, centred mission, area notes
    ================================================================ */
 /* One place to change the accent: light tone for dark sections, deep tone for light ones */
-:root { --accent: #A9BFA4; --accent-deep: #5C7657; }
+:root { --accent: #CDB59B; --accent-deep: #80604A; }
 .mission h1 em { color: var(--accent); }
+.tx-therapeutic + .tx-steps { border-top: 1px solid var(--line); }
 .values .section-title em { color: var(--accent-deep); }
 .mission { text-align: center; }
 .mission h1 { max-width: none; margin-left: auto; margin-right: auto; }
